@@ -1,0 +1,75 @@
+#include <windows.h>
+#include <commctrl.h>
+#pragma code_page(65001)
+1 RT_MANIFEST "assets/app.manifest"
+1 ICON "assets/drivefind.ico"
+2 ICON "assets/file.ico"
+3 ICON "assets/folder.ico"
+
+1 VERSIONINFO
+FILEVERSION 1,1,0,0
+PRODUCTVERSION 1,1,0,0
+FILEOS VOS_NT_WINDOWS32
+FILETYPE VFT_APP
+BEGIN
+ BLOCK "StringFileInfo" BEGIN
+  BLOCK "080904b0" BEGIN
+   VALUE "FileDescription", "DriveFind file finder"
+   VALUE "FileVersion", "1.1.0"
+   VALUE "ProductName", "DriveFind"
+   VALUE "ProductVersion", "1.1.0"
+   VALUE "OriginalFilename", "DriveFind.exe"
+  END
+ END
+ BLOCK "VarFileInfo" BEGIN
+  VALUE "Translation", 0x0809, 1200
+ END
+END
+
+101 MENU
+BEGIN
+ POPUP "&File"
+ BEGIN
+  MENUITEM "Show in &Explorer", 1004
+  MENUITEM "Copy full &path", 1005
+  MENUITEM SEPARATOR
+  MENUITEM "&Hide to tray", 1010
+  MENUITEM "E&xit", 1011
+ END
+ POPUP "&Index"
+ BEGIN
+  MENUITEM "Choose &drives...", 1002
+  MENUITEM "&Rescan selected drives", 1012
+  MENUITEM SEPARATOR
+  MENUITEM "Start at Windows &sign-in", 1013
+ END
+END
+
+102 DIALOGEX 0, 0, 394, 231
+STYLE DS_SETFONT | DS_CENTER | WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_CLIPCHILDREN
+CAPTION "DriveFind"
+MENU 101
+FONT 9, "Segoe UI"
+BEGIN
+ LTEXT "&Find", 1000, 9, 11, 22, 12
+ EDITTEXT 1001, 33, 7, 202, 16, ES_AUTOHSCROLL | WS_TABSTOP
+ AUTOCHECKBOX "Fi&les", 1008, 242, 7, 36, 17, WS_TABSTOP
+ AUTOCHECKBOX "F&olders", 1009, 280, 7, 48, 17, WS_TABSTOP
+ PUSHBUTTON "&Drives...", 1002, 331, 7, 54, 17
+ CONTROL "", 1003, "SysListView32", WS_TABSTOP | WS_BORDER | LVS_REPORT | LVS_SINGLESEL | LVS_SHOWSELALWAYS | LVS_NOSORTHEADER, 8, 31, 378, 140
+ LTEXT "", 1006, 9, 179, 377, 13, SS_NOPREFIX
+ LTEXT "", 1007, 9, 198, 210, 23, SS_NOPREFIX
+ PUSHBUTTON "Show in &Explorer", 1004, 222, 198, 91, 18
+ PUSHBUTTON "Copy &path", 1005, 319, 198, 66, 18
+END
+
+103 DIALOGEX 0, 0, 223, 174
+STYLE DS_SETFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Choose drives"
+FONT 9, "Segoe UI"
+BEGIN
+ LTEXT "Index files and folders on these drives", -1, 8, 7, 208, 12
+ CONTROL "", 1100, "SysListView32", WS_TABSTOP | WS_BORDER | LVS_REPORT | LVS_SINGLESEL | LVS_NOCOLUMNHEADER | LVS_SHOWSELALWAYS, 8, 23, 207, 117
+ DEFPUSHBUTTON "&Apply", IDOK, 95, 148, 57, 17
+ PUSHBUTTON "Cancel", IDCANCEL, 158, 148, 57, 17
+END
